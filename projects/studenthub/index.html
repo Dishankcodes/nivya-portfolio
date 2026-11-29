@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudentHub · Nivya Maniyar</title>
+  <meta name="description" content="Frontend dashboards and profiles for StudentHub, a learning management system." />
+  <meta name="theme-color" content="#105666" />
+    <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23105666'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-style='italic' font-size='34' fill='%23FBF7EA'%3En%3C/text%3E%3Ccircle cx='50' cy='13' r='7' fill='%23D9E0E1' stroke='%23F5EFE1' stroke-width='3'/%3E%3C/svg%3E" />
+
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) { }
+      if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+      document.documentElement.classList.add("js");
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Outfit:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="../../style.css" />
+</head>
+
+<body data-slug="studenthub" id="top">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="backdrop" aria-hidden="true"></div>
+
+  <header class="navbar" id="navbar">
+    <nav class="container nav-inner" aria-label="Primary">
+      <a href="../../index.html" class="logo" aria-label="Nivya Maniyar, home">
+        <span class="logo-mark" aria-hidden="true">n</span>
+        <span class="logo-text">Nivya <em>Maniyar</em></span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="../../index.html#work" class="nav-link active">Work</a></li>
+        <li><a href="../../index.html#screens" class="nav-link">Screens</a></li>
+        <li><a href="../../index.html#about" class="nav-link">About</a></li>
+        <li><a href="../../index.html#skills" class="nav-link">Skills</a></li>
+        <li><a href="../../index.html#research" class="nav-link">Research</a></li>
+        <li><a href="../../index.html#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Switch colour theme">
+          <i class="fa-solid fa-sun icon-sun"></i>
+          <i class="fa-solid fa-moon icon-moon"></i>
+        </button>
+        <a href="../../Resume.pdf" target="_blank" rel="noopener" class="btn btn-ghost btn-sm nav-only">
+          <i class="fa-regular fa-file-lines"></i> Resume
+        </a>
+        <a href="../../index.html#contact" class="btn btn-primary btn-sm nav-only">Say hello</a>
+        <button class="icon-btn hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false"
+          aria-controls="mobileMenu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="../../index.html#work" class="m-link">Work</a>
+      <a href="../../index.html#screens" class="m-link">Screens</a>
+      <a href="../../index.html#about" class="m-link">About</a>
+      <a href="../../index.html#skills" class="m-link">Skills</a>
+      <a href="../../index.html#research" class="m-link">Research</a>
+      <a href="../../index.html#contact" class="m-link">Contact</a>
+      <div class="m-ctas">
+        <a href="../../Resume.pdf" target="_blank" rel="noopener" class="btn btn-ghost">Resume</a>
+        <a href="../../index.html#contact" class="btn btn-primary">Say hello</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="pd-page">
+    <article class="container" id="project">
+      <noscript><p>Turn on JavaScript to see this case study.</p></noscript>
+    </article>
+
+    <section class="container pd-others" aria-labelledby="othersTitle">
+      <h2 class="pd-others-title" id="othersTitle">More <span class="serif-i">work</span></h2>
+      <div class="others-grid" id="otherProjects"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <p class="footer-big">Have a project in mind?<br /><em>Let's</em> <a href="../../index.html#contact">talk</a>.</p>
+        <div class="socials">
+          <a href="https://github.com/nivya011" target="_blank" rel="noopener" class="social-btn"
+            aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+          <a href="https://instagram.com/messymirrorsss" target="_blank" rel="noopener" class="social-btn"
+            aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="mailto:nivyamaniyar@gmail.com" class="social-btn" aria-label="Email"><i
+              class="fa-regular fa-envelope"></i></a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="year"></span> Nivya Maniyar · Designed &amp; built with care in Ahmedabad.</p>
+        <a href="#top" class="social-btn" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lbTitle">
+    <div class="lb-head">
+      <span class="lb-title" id="lbTitle"></span>
+      <div class="lb-actions">
+        <button class="icon-btn" id="lbPrev" aria-label="Previous board"><i class="fa-solid fa-arrow-left"></i></button>
+        <button class="icon-btn" id="lbNext" aria-label="Next board"><i class="fa-solid fa-arrow-right"></i></button>
+        <button class="icon-btn" id="lbClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+    </div>
+    <div class="lb-body"><img id="lbImg" alt="" /></div>
+  </dialog>
+
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lbTitle">
+    <div class="lb-head">
+      <span class="lb-title" id="lbTitle"></span>
+      <div class="lb-actions">
+        <button class="icon-btn" id="lbPrev" aria-label="Previous board"><i class="fa-solid fa-arrow-left"></i></button>
+        <button class="icon-btn" id="lbNext" aria-label="Next board"><i class="fa-solid fa-arrow-right"></i></button>
+        <button class="icon-btn" id="lbClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+    </div>
+    <div class="lb-body"><img id="lbImg" alt="" /></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <i class="fa-solid fa-circle-check"></i><span id="toastText"></span>
+  </div>
+
+  <script src="../data.js"></script>
+  <script src="../project.js"></script>
+  <script src="../../script.js"></script>
+</body>
+
+</html>
