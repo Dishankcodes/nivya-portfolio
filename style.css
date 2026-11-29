@@ -1,6 +1,6 @@
 /* ==========================================================
    Nivya Maniyar · Portfolio
-   Palette borrowed from her Lippan studio, messymirrorsss:
+   Palette borrowed from Nivya's Lippan studio, messymirrorsss:
    midnight teal, clay paper, rose and moss, with "mirror" dots.
    ========================================================== */
 
@@ -633,7 +633,7 @@ p {
   color: var(--brand);
 }
 
-.hero-meta span {
+.hero-meta > div > span {
   font-size: 14px;
   color: var(--muted);
 }
@@ -682,6 +682,23 @@ p {
 
 .medallion .glint {
   fill: #fff;
+}
+
+/* Profile photo, set into the centre of the medallion like a Lippan mirror.
+   35.2% = the r=88 hole inside the r=100 rose ring of the 500px SVG. */
+.medallion-wrap .portrait {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 35.2%;
+  height: auto;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  background: var(--bg-2);
+  box-shadow: 0 0 0 3px var(--clay), 0 12px 28px -10px rgba(20, 38, 32, 0.55);
 }
 
 .spin-slow {
@@ -1595,22 +1612,37 @@ a.info-value:hover {
   }
 }
 
-/* ---------- Footer ---------- */
+/* ---------- Footer ----------
+   Always dark (in both themes) so its accents keep their contrast. */
 .footer {
+  --f-bg: #10221c;
+  --f-ink: #f3eed8;
+  --f-muted: rgba(243, 238, 216, 0.68);
+  --f-line: rgba(243, 238, 216, 0.14);
+  --f-accent: #e3a79c;
   margin-top: 40px;
-  padding: 60px 0 30px;
-  background: var(--ink);
-  color: var(--bg);
+  padding: clamp(56px, 7vw, 84px) 0 28px;
+  background: var(--f-bg);
+  color: var(--f-ink);
+}
+
+:root[data-theme="dark"] .footer {
+  --f-bg: #07140f;
+  border-top: 1px solid var(--line);
+}
+
+.footer :focus-visible {
+  outline-color: var(--f-accent);
 }
 
 .footer-top {
   display: flex;
   justify-content: space-between;
   align-items: end;
-  gap: 30px;
+  gap: 24px 30px;
   flex-wrap: wrap;
-  padding-bottom: 36px;
-  border-bottom: 1px solid color-mix(in srgb, var(--bg) 16%, transparent);
+  padding-bottom: clamp(36px, 5vw, 52px);
+  border-bottom: 1px solid var(--f-line);
 }
 
 .footer-big {
@@ -1622,45 +1654,177 @@ a.info-value:hover {
 }
 
 .footer-big em {
-  color: var(--rose);
+  color: var(--f-accent);
 }
 
 .footer-big a {
-  border-bottom: 2px solid var(--rose);
+  border-bottom: 2px solid var(--f-accent);
+  transition: color 0.2s;
 }
 
-.footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 22px;
-  list-style: none;
-  padding: 0;
+.footer-big a:hover {
+  color: var(--f-accent);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr repeat(3, minmax(0, 1fr));
+  gap: 36px 28px;
+  padding: clamp(36px, 5vw, 52px) 0;
+  border-bottom: 1px solid var(--f-line);
+}
+
+.f-brand {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+  justify-items: start;
+  max-width: 340px;
+}
+
+.f-brand p {
+  font-size: 15.5px;
+  color: var(--f-muted);
+}
+
+.footer .logo-mark {
+  background: #7cc2cf;
+  color: #082027;
+}
+
+.footer .logo-mark::after {
+  box-shadow: 0 0 0 2px var(--f-bg);
+}
+
+.footer .logo-text em {
+  color: var(--f-accent);
+}
+
+.f-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--f-muted);
+}
+
+.f-head {
+  margin-bottom: 16px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--f-muted);
+}
+
+.f-list {
+  display: grid;
+  gap: 10px;
   margin: 0;
-  font-size: 15px;
-  opacity: 0.8;
+  padding: 0;
+  list-style: none;
 }
 
-.footer-links a:hover {
-  color: var(--rose);
+.f-list a,
+.f-link {
+  font-size: 15.5px;
+  color: color-mix(in srgb, var(--f-ink) 88%, transparent);
+  transition: color 0.2s;
+}
+
+.f-list a:hover,
+.f-link:hover,
+.f-list a[aria-current="page"] {
+  color: var(--f-accent);
+}
+
+.f-col .socials {
+  margin-bottom: 18px;
+}
+
+.f-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  overflow-wrap: anywhere;
 }
 
 .footer-bottom {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 12px 24px;
   padding-top: 24px;
   font-size: 14px;
-  opacity: 0.75;
+  color: var(--f-muted);
+}
+
+.f-made {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer .mirror {
+  box-shadow: 0 0 0 2px var(--f-accent);
+}
+
+.to-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--f-ink);
+  transition: color 0.2s;
+}
+
+.to-top i {
+  transition: transform 0.2s;
+}
+
+.to-top:hover {
+  color: var(--f-accent);
+}
+
+.to-top:hover i {
+  transform: translateY(-3px);
 }
 
 .footer .social-btn {
-  border-color: color-mix(in srgb, var(--bg) 25%, transparent);
+  border-color: rgba(243, 238, 216, 0.26);
 }
 
 .footer .social-btn:hover {
-  background: var(--bg);
-  color: var(--ink);
+  background: var(--f-ink);
+  color: var(--f-bg);
+}
+
+@media (max-width: 860px) {
+  .footer-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .f-brand {
+    grid-column: 1 / -1;
+    max-width: 460px;
+  }
+}
+
+@media (max-width: 560px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-grid .f-col:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 
 /* ---------- Toast ---------- */
@@ -1691,6 +1855,14 @@ a.info-value:hover {
 
 .toast i {
   color: var(--moss);
+}
+
+.toast.error i {
+  color: var(--rose);
+}
+
+:root[data-theme="dark"] .toast.error i {
+  color: #9a5248;
 }
 
 /* ---------- Reveal ---------- */

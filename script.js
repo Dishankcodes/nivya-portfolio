@@ -8,13 +8,16 @@
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-function showToast(text) {
+function showToast(text, kind = "ok") {
   const toast = document.getElementById("toast");
   if (!toast) return;
+  const icon = toast.querySelector("i");
+  if (icon) icon.className = `fa-solid ${kind === "error" ? "fa-circle-exclamation" : "fa-circle-check"}`;
+  toast.classList.toggle("error", kind === "error");
   document.getElementById("toastText").textContent = text;
   toast.classList.add("show");
   clearTimeout(showToast.t);
-  showToast.t = setTimeout(() => toast.classList.remove("show"), 3600);
+  showToast.t = setTimeout(() => toast.classList.remove("show"), kind === "error" ? 6000 : 3600);
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -159,32 +162,39 @@ document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("contactForm");
   const sendBtn = document.getElementById("sendBtn");
   if (form) {
+    // Shows or clears one field's error; returns true when the field is valid.
     const setError = (name, msg) => {
-      form.elements[name]?.closest(".field")?.classList.toggle("has-error", !!msg);
+      const input = form.elements[name];
+      input?.closest(".field")?.classList.toggle("has-error", !!msg);
+      if (msg) input?.setAttribute("aria-invalid", "true");
+      else input?.removeAttribute("aria-invalid");
       const err = form.querySelector(`.error[data-for="${name}"]`);
       if (err) err.textContent = msg || "";
+      return !msg;
     };
     form.addEventListener("input", (e) => e.target.name && setError(e.target.name, ""));
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (sendBtn.disabled) return;
       const name = form.elements.name.value.trim();
       const email = form.elements.email.value.trim();
       const message = form.elements.message.value.trim();
-      let ok = true;
-      if (!name) ok = !!setError("name", "Please enter your name");
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        setError("email", email ? "That email doesn't look right" : "Please enter your email");
-        ok = false;
-      }
-      if (message.length < 10) {
-        setError("message", "A little more detail, please (10+ characters)");
-        ok = false;
-      }
-      if (!ok) {
-        form.querySelector(".has-error input, .has-error textarea")?.focus();
+      const valid = [
+        setError("name", name ? "" : "Please enter your name"),
+        setError(
+          "email",
+          /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? "" : email ? "That email doesn't look right" : "Please enter your email",
+        ),
+        setError("message", message.length >= 10 ? "" : "A little more detail, please (10+ characters)"),
+      ].every(Boolean);
+      if (!valid) {
+        form.querySelector('[aria-invalid="true"]')?.focus();
         return;
       }
+
+      const data = new FormData(form);
+      data.set("_subject", `Portfolio: ${data.get("topic") || "New message"} from ${name}`);
 
       const label = sendBtn.querySelector(".btn-label");
       sendBtn.disabled = true;
@@ -193,13 +203,22 @@ document.addEventListener("DOMContentLoaded", () => {
         const res = await fetch(form.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), {
           method: "POST",
           headers: { Accept: "application/json" },
-          body: new FormData(form),
+          body: data,
         });
-        if (!res.ok) throw new Error(String(res.status));
+        const reply = await res.json().catch(() => ({}));
+        // FormSubmit can answer HTTP 200 and still refuse the message (for example before the
+        // inbox owner has activated the form), so its own "success" flag decides.
+        if (!res.ok || String(reply.success) !== "true") throw new Error(reply.message || `HTTP ${res.status}`);
         form.reset();
         showToast("Message sent. Thank you, I'll reply soon!");
-      } catch {
-        showToast("Couldn't send right now. Please email me instead.");
+      } catch (err) {
+        console.warn("Contact form:", err.message);
+        showToast(
+          /activat/i.test(err.message)
+            ? "This form is waiting for a one-time activation. Please email me directly for now."
+            : "Couldn't send right now. Please email me instead.",
+          "error",
+        );
       } finally {
         sendBtn.disabled = false;
         label.textContent = "Send message";
