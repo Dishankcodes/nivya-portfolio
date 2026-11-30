@@ -6,22 +6,30 @@
    - Copy email, contact form (FormSubmit AJAX) + toast
    ========================================================== */
 
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const reduceMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)",
+).matches;
 
 function showToast(text, kind = "ok") {
   const toast = document.getElementById("toast");
   if (!toast) return;
   const icon = toast.querySelector("i");
-  if (icon) icon.className = `fa-solid ${kind === "error" ? "fa-circle-exclamation" : "fa-circle-check"}`;
+  if (icon)
+    icon.className = `fa-solid ${kind === "error" ? "fa-circle-exclamation" : "fa-circle-check"}`;
   toast.classList.toggle("error", kind === "error");
   document.getElementById("toastText").textContent = text;
   toast.classList.add("show");
   clearTimeout(showToast.t);
-  showToast.t = setTimeout(() => toast.classList.remove("show"), kind === "error" ? 6000 : 3600);
+  showToast.t = setTimeout(
+    () => toast.classList.remove("show"),
+    kind === "error" ? 6000 : 3600,
+  );
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  document.querySelectorAll("#year").forEach((el) => (el.textContent = new Date().getFullYear()));
+  document
+    .querySelectorAll("#year")
+    .forEach((el) => (el.textContent = new Date().getFullYear()));
 
   /* ---------- Theme ---------- */
   const root = document.documentElement;
@@ -51,7 +59,9 @@ document.addEventListener("DOMContentLoaded", () => {
     sections.forEach((s) => {
       if (s.offsetTop <= probe) current = s.id;
     });
-    links.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === `#${current}`));
+    links.forEach((a) =>
+      a.classList.toggle("active", a.getAttribute("href") === `#${current}`),
+    );
   };
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
@@ -66,9 +76,16 @@ document.addEventListener("DOMContentLoaded", () => {
     hamburger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     hamburger.innerHTML = `<i class="fa-solid ${open ? "fa-xmark" : "fa-bars"}"></i>`;
   };
-  hamburger?.addEventListener("click", () => setMenu(!mobileMenu.classList.contains("open")));
-  mobileMenu?.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
-  document.addEventListener("keydown", (e) => e.key === "Escape" && setMenu(false));
+  hamburger?.addEventListener("click", () =>
+    setMenu(!mobileMenu.classList.contains("open")),
+  );
+  mobileMenu
+    ?.querySelectorAll("a")
+    .forEach((a) => a.addEventListener("click", () => setMenu(false)));
+  document.addEventListener(
+    "keydown",
+    (e) => e.key === "Escape" && setMenu(false),
+  );
 
   /* ---------- Reveal ---------- */
   const reveals = document.querySelectorAll(".reveal");
@@ -78,7 +95,9 @@ document.addEventListener("DOMContentLoaded", () => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
           const el = entry.target;
-          const group = Array.from(el.parentElement.children).filter((n) => n.classList.contains("reveal"));
+          const group = Array.from(el.parentElement.children).filter((n) =>
+            n.classList.contains("reveal"),
+          );
           el.style.transitionDelay = `${Math.min(group.indexOf(el), 4) * 80}ms`;
           el.classList.add("in");
           io.unobserve(el);
@@ -110,10 +129,18 @@ document.addEventListener("DOMContentLoaded", () => {
   const boards = document.getElementById("boards");
   const scrollBoards = (dir) => {
     const card = boards?.querySelector(".board");
-    if (card) boards.scrollBy({ left: dir * (card.offsetWidth + 20), behavior: reduceMotion ? "auto" : "smooth" });
+    if (card)
+      boards.scrollBy({
+        left: dir * (card.offsetWidth + 20),
+        behavior: reduceMotion ? "auto" : "smooth",
+      });
   };
-  document.getElementById("boardsPrev")?.addEventListener("click", () => scrollBoards(-1));
-  document.getElementById("boardsNext")?.addEventListener("click", () => scrollBoards(1));
+  document
+    .getElementById("boardsPrev")
+    ?.addEventListener("click", () => scrollBoards(-1));
+  document
+    .getElementById("boardsNext")
+    ?.addEventListener("click", () => scrollBoards(1));
 
   /* ---------- Lightbox (shared with project pages) ---------- */
   const lb = document.getElementById("lightbox");
@@ -135,16 +162,26 @@ document.addEventListener("DOMContentLoaded", () => {
         lb.showModal();
       }),
     );
-    document.getElementById("lbPrev")?.addEventListener("click", () => show(index - 1));
-    document.getElementById("lbNext")?.addEventListener("click", () => show(index + 1));
-    document.getElementById("lbClose")?.addEventListener("click", () => lb.close());
+    document
+      .getElementById("lbPrev")
+      ?.addEventListener("click", () => show(index - 1));
+    document
+      .getElementById("lbNext")
+      ?.addEventListener("click", () => show(index + 1));
+    document
+      .getElementById("lbClose")
+      ?.addEventListener("click", () => lb.close());
     lb.addEventListener("click", (e) => e.target === lb && lb.close());
     lb.addEventListener("keydown", (e) => {
       if (e.key === "ArrowRight") show(index + 1);
       if (e.key === "ArrowLeft") show(index - 1);
     });
   } else {
-    items.forEach((el) => el.addEventListener("click", () => window.open(el.dataset.full, "_blank")));
+    items.forEach((el) =>
+      el.addEventListener("click", () =>
+        window.open(el.dataset.full, "_blank"),
+      ),
+    );
   }
 
   /* ---------- Copy email ---------- */
@@ -172,7 +209,10 @@ document.addEventListener("DOMContentLoaded", () => {
       if (err) err.textContent = msg || "";
       return !msg;
     };
-    form.addEventListener("input", (e) => e.target.name && setError(e.target.name, ""));
+    form.addEventListener(
+      "input",
+      (e) => e.target.name && setError(e.target.name, ""),
+    );
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -184,9 +224,18 @@ document.addEventListener("DOMContentLoaded", () => {
         setError("name", name ? "" : "Please enter your name"),
         setError(
           "email",
-          /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? "" : email ? "That email doesn't look right" : "Please enter your email",
+          /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+            ? ""
+            : email
+              ? "That email doesn't look right"
+              : "Please enter your email",
         ),
-        setError("message", message.length >= 10 ? "" : "A little more detail, please (10+ characters)"),
+        setError(
+          "message",
+          message.length >= 10
+            ? ""
+            : "A little more detail, please (10+ characters)",
+        ),
       ].every(Boolean);
       if (!valid) {
         form.querySelector('[aria-invalid="true"]')?.focus();
@@ -194,21 +243,32 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       const data = new FormData(form);
-      data.set("_subject", `Portfolio: ${data.get("topic") || "New message"} from ${name}`);
+      data.set(
+        "_subject",
+        `Portfolio: ${data.get("topic") || "New message"} from ${name}`,
+      );
 
       const label = sendBtn.querySelector(".btn-label");
       sendBtn.disabled = true;
       label.textContent = "Sending…";
+      const timeout = new AbortController();
+      const timer = setTimeout(() => timeout.abort(), 15000);
       try {
-        const res = await fetch(form.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), {
-          method: "POST",
-          headers: { Accept: "application/json" },
-          body: data,
-        });
+        // FormData (not JSON) avoids a CORS preflight that FormSubmit does not always answer.
+        const res = await fetch(
+          form.action.replace("formsubmit.co/", "formsubmit.co/ajax/"),
+          {
+            method: "POST",
+            headers: { Accept: "application/json" },
+            body: data,
+            signal: timeout.signal,
+          },
+        );
         const reply = await res.json().catch(() => ({}));
         // FormSubmit can answer HTTP 200 and still refuse the message (for example before the
         // inbox owner has activated the form), so its own "success" flag decides.
-        if (!res.ok || String(reply.success) !== "true") throw new Error(reply.message || `HTTP ${res.status}`);
+        if (!res.ok || String(reply.success) !== "true")
+          throw new Error(reply.message || `HTTP ${res.status}`);
         form.reset();
         showToast("Message sent. Thank you, I'll reply soon!");
       } catch (err) {
@@ -216,10 +276,11 @@ document.addEventListener("DOMContentLoaded", () => {
         showToast(
           /activat/i.test(err.message)
             ? "This form is waiting for a one-time activation. Please email me directly for now."
-            : "Couldn't send right now. Please email me instead.",
+            : "Couldn't send right now. Please email me at nivyamaniyar@gmail.com.",
           "error",
         );
       } finally {
+        clearTimeout(timer);
         sendBtn.disabled = false;
         label.textContent = "Send message";
       }
