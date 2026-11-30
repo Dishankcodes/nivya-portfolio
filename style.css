@@ -11,7 +11,9 @@
   --surface-2: #f8f2e3;
   --ink: #142620;
   --ink-soft: #33463e;
-  --muted: #5f6d64;
+  --muted: #525f57;
+  --danger: #a8322f;
+  --field-border: rgba(20, 38, 32, 0.55);
   --line: rgba(20, 38, 32, 0.12);
   --line-strong: rgba(20, 38, 32, 0.22);
   --brand: #105666;
@@ -42,6 +44,8 @@
   --ink: #f3eed8;
   --ink-soft: #d9d5c0;
   --muted: #a3ae9f;
+  --danger: #f08a84;
+  --field-border: rgba(243, 238, 216, 0.45);
   --line: rgba(243, 238, 216, 0.11);
   --line-strong: rgba(243, 238, 216, 0.22);
   --brand: #7cc2cf;
@@ -493,19 +497,28 @@ p {
   }
 
   .mobile-menu {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
     display: grid;
     gap: 4px;
     padding: 0 20px;
     max-height: 0;
     overflow: hidden;
+    visibility: hidden;
     background: color-mix(in srgb, var(--bg) 96%, transparent);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
-    transition: max-height 0.35s ease, padding 0.35s ease, box-shadow 0.3s;
+    transition: max-height 0.35s ease, padding 0.35s ease, box-shadow 0.3s, visibility 0s linear 0.35s;
   }
 
   .mobile-menu.open {
-    max-height: 520px;
+    max-height: min(520px, calc(100dvh - var(--nav-h)));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    visibility: visible;
+    transition-delay: 0s;
     padding: 8px 20px 22px;
     box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.2);
   }
@@ -1039,7 +1052,7 @@ p {
   background: var(--bg-2);
 }
 
-.board figcaption {
+.board .board-cap {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -1201,6 +1214,10 @@ p {
   border-bottom: 1px solid currentColor;
 }
 
+.studio-card :focus-visible {
+  outline-color: var(--on-brand);
+}
+
 .studio-card .dots {
   position: absolute;
   right: -30px;
@@ -1211,6 +1228,21 @@ p {
   background-image: radial-gradient(circle, var(--on-brand) 0 3px, transparent 4px);
   background-size: 22px 22px;
   border-radius: 50%;
+}
+
+@media (max-width: 860px) {
+  .studio-card .dots {
+    width: 110px;
+    height: 110px;
+    right: -40px;
+    bottom: -40px;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1279px) {
+  .float.f2 {
+    right: -2%;
+  }
 }
 
 @media (max-width: 860px) {
@@ -1300,7 +1332,7 @@ p {
   font-style: italic;
   font-size: 46px;
   line-height: 1;
-  color: var(--rose);
+  color: var(--rose-ink);
   margin-bottom: 18px;
 }
 
@@ -1549,9 +1581,14 @@ a.info-value:hover {
   width: 100%;
   padding: 13px 15px;
   border-radius: 12px;
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--field-border);
   background: var(--bg);
   transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.field ::placeholder {
+  color: var(--muted);
+  opacity: 1;
 }
 
 .field textarea {
@@ -1569,11 +1606,11 @@ a.info-value:hover {
 
 .field.has-error input,
 .field.has-error textarea {
-  border-color: #c0504d;
+  border-color: var(--danger);
 }
 
 .error {
-  color: #c0504d;
+  color: var(--danger);
   font-size: 13px;
   min-height: 1em;
 }
@@ -1837,7 +1874,8 @@ a.info-value:hover {
   align-items: center;
   gap: 10px;
   padding: 13px 20px;
-  border-radius: 999px;
+  width: max-content;
+  border-radius: 18px;
   background: var(--ink);
   color: var(--bg);
   box-shadow: var(--shadow-lg);
@@ -1865,11 +1903,29 @@ a.info-value:hover {
   color: #9a5248;
 }
 
+/* Pause control (WCAG 2.2.2) */
+html.paused .marquee-track,
+html.paused .spin-slow,
+html.paused .spin-rev,
+html.paused .medallion-wrap .float,
+html.paused .status-dot {
+  animation-play-state: paused;
+}
+
 /* ---------- Reveal ---------- */
 .js .reveal {
   opacity: 0;
   transform: translateY(24px);
   transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  /* Failsafe: show content after 4s even if script.js fails to run */
+  animation: reveal-failsafe 0s 4s forwards;
+}
+
+@keyframes reveal-failsafe {
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .js .reveal.in {
@@ -1896,6 +1952,11 @@ a.info-value:hover {
 /* ==========================================================
    Project detail pages
    ========================================================== */
+.js .pd-page:not(.ready) .pd-others,
+.js .pd-page:not(.ready) ~ .footer {
+  visibility: hidden;
+}
+
 .pd-page {
   padding: 30px 0 40px;
 }
@@ -2056,7 +2117,7 @@ a.info-value:hover {
   font-style: italic;
   font-size: 18px;
   background: color-mix(in srgb, var(--rose) 22%, transparent);
-  color: var(--rose-ink);
+  color: var(--ink);
 }
 
 .pd-groups {

@@ -46,7 +46,7 @@ window.PROJECTS = [
           "The colours come from the materials themselves: dark teal walls, clay-beige paper, moss-green frames and dusty rose highlights. Headings use DM Serif Display and body text uses Outfit.",
         ],
         palette: [
-          { name: "Midnight green", hex: "#105666" },
+          { name: "Midnight teal", hex: "#105666" },
           { name: "Clay beige", hex: "#F7F4D5" },
           { name: "Moss", hex: "#839958" },
           { name: "Rose", hex: "#D3968C" },
@@ -101,7 +101,7 @@ window.PROJECTS = [
       {
         title: "The challenge",
         paragraphs: [
-          "Three very different people use ReOrbit. A member wants to sell an old chair in two minutes. A ReMaker wants a studio page, orders and earnings. An admin needs to moderate, schedule pickups and watch stock. Each needed its own journey without the product feeling like three different apps.",
+          "Three very different people use ReOrbit. A member wants to sell an old chair in two minutes. A ReMaker wants a studio page, orders and earnings. An admin needs to moderate, schedule pickups and watch stock. Each role needed its own journey, without the product feeling like three different apps.",
         ],
       },
       {
@@ -132,10 +132,10 @@ window.PROJECTS = [
         paragraphs: ["Tap a board to see it full size."],
         gallery: [
           { src: "../../assets/ui/reorbit-web-overview.jpg", title: "Web app · three phases", note: "Member + ReMaker" },
-          { src: "../../assets/ui/reorbit-web-screens.jpg", title: "Web app · full screen map", note: "70 screens" },
-          { src: "../../assets/ui/reorbit-admin.jpg", title: "Admin dashboard", note: "35 screens" },
+          { src: "../../assets/ui/reorbit-web-screens.jpg", title: "Web app · full screen map", note: "All flows" },
+          { src: "../../assets/ui/reorbit-admin.jpg", title: "Admin dashboard", note: "32 screens" },
           { src: "../../assets/ui/app-user-1.jpg", title: "Mobile · user flow, phase 1", note: "50 screens" },
-          { src: "../../assets/ui/app-user-2.jpg", title: "Mobile · user flow, phase 2", note: "34 screens" },
+          { src: "../../assets/ui/app-user-2.jpg", title: "Mobile · user flow, phase 2", note: "Phase 2" },
           { src: "../../assets/ui/app-artist.jpg", title: "Mobile · ReMaker (artist) app", note: "40 screens" },
         ],
       },
@@ -245,7 +245,7 @@ window.PROJECTS = [
       {
         title: "Design goals",
         list: [
-          "Dashboards that answer “what needs my attention?” in the first glance",
+          "Dashboards that answer “what needs my attention?” at a glance",
           "Tables that stay readable with many rows: clear headers, status chips and row actions",
           "The same spacing, buttons and cards for every role, so the platform feels like one product",
         ],

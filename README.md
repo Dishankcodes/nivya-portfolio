@@ -10,7 +10,7 @@ Static site (HTML, CSS, vanilla JS). No build step: deploy the folder as-is to N
 | `assets/projects`, `assets/ui`         | Cover images and UI screen boards                      |
 | `resume.html` → `Resume.pdf`           | Resume source and the PDF the site links to            |
 
-The nav and footer are repeated in `index.html` and the four `projects/<slug>/index.html` pages, so change all five when you edit them. The footer year updates itself (`#year` in `script.js`).
+The nav and footer are repeated in `index.html`, `404.html` and the four `projects/<slug>/index.html` pages, so change all six when you edit them. `404.html` is shown by Netlify for any missing URL (it uses root paths like `/style.css`, so open it through the deployed site, not as a file). The footer year updates itself (`#year` in `script.js`).
 
 ## Add the profile photo
 

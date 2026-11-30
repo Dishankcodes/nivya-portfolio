@@ -43,6 +43,33 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
+  // Failsafe for case-study pages: reveal "More work" and the footer even if project.js failed.
+  window.addEventListener("load", () => document.querySelector(".pd-page")?.classList.add("ready"));
+
+  /* ---------- Pause animations (WCAG 2.2.2) ---------- */
+  const motionToggle = document.getElementById("motionToggle");
+  const setPaused = (paused) => {
+    root.classList.toggle("paused", paused);
+    if (!motionToggle) return;
+    motionToggle.setAttribute("aria-pressed", String(paused));
+    motionToggle.setAttribute("aria-label", paused ? "Play animations" : "Pause animations");
+    motionToggle.innerHTML = `<i class="fa-solid ${paused ? "fa-play" : "fa-pause"}" aria-hidden="true"></i>`;
+  };
+  try {
+    setPaused(localStorage.getItem("motion") === "paused");
+  } catch (e) {
+    setPaused(false);
+  }
+  motionToggle?.addEventListener("click", () => {
+    const paused = !root.classList.contains("paused");
+    setPaused(paused);
+    try {
+      localStorage.setItem("motion", paused ? "paused" : "on");
+    } catch (e) {
+      /* storage blocked: still pauses for this visit */
+    }
+  });
+
   /* ---------- Navbar, active link, progress ---------- */
   const navbar = document.getElementById("navbar");
   const progress = document.getElementById("progress");
@@ -82,13 +109,17 @@ document.addEventListener("DOMContentLoaded", () => {
   mobileMenu
     ?.querySelectorAll("a")
     .forEach((a) => a.addEventListener("click", () => setMenu(false)));
-  document.addEventListener(
-    "keydown",
-    (e) => e.key === "Escape" && setMenu(false),
-  );
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || !mobileMenu?.classList.contains("open")) return;
+    const inMenu = mobileMenu.contains(document.activeElement);
+    setMenu(false);
+    if (inMenu) hamburger.focus(); // don't leave focus on a link that just disappeared
+  });
 
   /* ---------- Reveal ---------- */
   const reveals = document.querySelectorAll(".reveal");
+  // JS is running, so cancel the CSS failsafe that would show everything after 4s.
+  reveals.forEach((el) => (el.style.animation = "none"));
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver(
       (entries) =>

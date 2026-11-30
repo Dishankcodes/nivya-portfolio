@@ -5,6 +5,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nivya Maniyar · Resume</title>
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23105666'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-style='italic' font-size='34' fill='%23FBF7EA'%3En%3C/text%3E%3Ccircle cx='50' cy='13' r='7' fill='%23D9E0E1' stroke='%23F5EFE1' stroke-width='3'/%3E%3C/svg%3E" />
   <!-- Source for Resume.pdf. To rebuild the PDF, open this file in Chrome and Print → Save as PDF (A4, no margins,
        background graphics on), or run the headless command in README.md. -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -83,12 +85,19 @@
     }
 
     /* Sidebar */
+    .main {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
     .side {
+      grid-column: 1;
+      grid-row: 1;
       background: var(--side);
-      padding: 12mm 7mm 10mm 9mm;
+      padding: 10mm 7mm 10mm 9mm;
       display: flex;
       flex-direction: column;
-      gap: 5.4mm;
+      gap: 4.2mm;
     }
 
     .mark {
@@ -130,19 +139,19 @@
     }
 
     .contact div {
-      margin-bottom: 1.6mm;
+      margin-bottom: 1.1mm;
       overflow-wrap: anywhere;
     }
 
     .contact span {
       display: block;
       font-size: 7.4pt;
-      color: var(--muted);
+      color: var(--soft);
       letter-spacing: 0.04em;
     }
 
     .skill-group {
-      margin-bottom: 2.6mm;
+      margin-bottom: 2mm;
     }
 
     .skill-group h3 {
@@ -308,53 +317,6 @@
 
 <body>
   <div class="page">
-    <aside class="side">
-      <div class="mark">n</div>
-
-      <section class="contact">
-        <h2>Contact</h2>
-        <div><span>Email</span><a href="mailto:nivyamaniyar@gmail.com">nivyamaniyar@gmail.com</a></div>
-        <div><span>GitHub</span><a href="https://github.com/nivya011">github.com/nivya011</a></div>
-        <div><span>Studio</span><a href="https://messymirrorsss.vercel.app">messymirrorsss.vercel.app</a></div>
-        <div><span>Location</span>Ahmedabad, Gujarat, India</div>
-      </section>
-
-      <section>
-        <h2>Skills</h2>
-        <div class="skill-group">
-          <h3>UI/UX design</h3>
-          <div class="pills"><span>User flows</span><span>Wireframing</span><span>Prototyping</span><span>Visual
-              design</span><span>Design systems</span><span>Typography</span><span>Accessibility</span></div>
-        </div>
-        <div class="skill-group">
-          <h3>Frontend</h3>
-          <div class="pills"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>React</span><span>Tailwind
-              CSS</span><span>Bootstrap</span><span>Flutter UI</span><span>Responsive design</span></div>
-        </div>
-        <div class="skill-group">
-          <h3>Tools</h3>
-          <div class="pills"><span>Figma</span><span>Canva</span><span>Git &amp; GitHub</span><span>VS
-              Code</span><span>Android Studio</span></div>
-        </div>
-        <div class="skill-group">
-          <h3>Research</h3>
-          <div class="pills"><span>Survey design</span><span>User research</span><span>Data analysis</span></div>
-        </div>
-      </section>
-
-      <section class="edu">
-        <h2>Education</h2>
-        <h3>Bachelor of Computer Applications</h3>
-        <p>LJ University, Ahmedabad</p>
-        <p class="when">2024 — 2027</p>
-      </section>
-
-      <section class="studio">
-        <h3>messymirrorsss</h3>
-        <p>My handmade Lippan art studio: clay and mirror wall art, made to order and shipped across India. Running it
-          shapes my eye for balance, pattern and detail.</p>
-      </section>
-    </aside>
 
     <main class="main">
       <header>
@@ -432,10 +394,57 @@
         <p class="by">First author · with Dishank Prajapati and Sumit Meraiya · LJ University · 2026</p>
         <ul>
           <li>Designed the questionnaire and analysed 341 student responses with correlation and regression.</li>
-          <li>Found that how students evaluate AI output matters more for their skills than how often they use AI.</li>
+          <li>Found that how students evaluate AI output was more strongly linked to their logical thinking and problem-solving than how often they use AI.</li>
         </ul>
       </section>
     </main>
+    <aside class="side">
+      <div class="mark">n</div>
+
+      <section class="contact">
+        <h2>Contact</h2>
+        <div><span>Email</span><a href="mailto:nivyamaniyar@gmail.com">nivyamaniyar@gmail.com</a></div>
+        <div><span>GitHub</span><a href="https://github.com/nivya011">github.com/nivya011</a></div>
+        <div><span>Studio</span><a href="https://messymirrorsss.vercel.app">messymirrorsss.vercel.app</a></div>
+        <div><span>Location</span>Ahmedabad, Gujarat, India</div>
+      </section>
+
+      <section>
+        <h2>Skills</h2>
+        <div class="skill-group">
+          <h3>UI/UX design</h3>
+          <div class="pills"><span>User flows</span><span>Wireframing</span><span>Prototyping</span><span>Visual
+              design</span><span>Design systems</span><span>Typography</span><span>Accessibility</span></div>
+        </div>
+        <div class="skill-group">
+          <h3>Frontend</h3>
+          <div class="pills"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>React</span><span>Tailwind
+              CSS</span><span>Bootstrap</span><span>Flutter UI</span><span>Responsive design</span></div>
+        </div>
+        <div class="skill-group">
+          <h3>Tools</h3>
+          <div class="pills"><span>Figma</span><span>Canva</span><span>Git &amp; GitHub</span><span>VS
+              Code</span><span>Android Studio</span></div>
+        </div>
+        <div class="skill-group">
+          <h3>Research</h3>
+          <div class="pills"><span>Survey design</span><span>User research</span><span>Data analysis</span></div>
+        </div>
+      </section>
+
+      <section class="edu">
+        <h2>Education</h2>
+        <h3>Bachelor of Computer Applications</h3>
+        <p>LJ University, Ahmedabad</p>
+        <p class="when">2024–2027</p>
+      </section>
+
+      <section class="studio">
+        <h3>messymirrorsss</h3>
+        <p>My handmade Lippan art studio: clay and mirror wall art, made to order and shipped across India. Running it
+          shapes my eye for balance, pattern and detail.</p>
+      </section>
+    </aside>
   </div>
 </body>
 

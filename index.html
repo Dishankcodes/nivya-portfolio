@@ -59,6 +59,9 @@
       </ul>
 
       <div class="nav-actions">
+        <button class="icon-btn" id="motionToggle" type="button" aria-pressed="false" aria-label="Pause animations">
+          <i class="fa-solid fa-pause" aria-hidden="true"></i>
+        </button>
         <button class="icon-btn" id="themeToggle" aria-label="Switch colour theme">
           <i class="fa-solid fa-sun icon-sun"></i>
           <i class="fa-solid fa-moon icon-moon"></i>
@@ -329,7 +332,7 @@
 
         <div class="work-list">
           <article class="card work reveal">
-            <a class="work-visual" href="projects/messymirrorsss/" aria-label="messymirrorsss case study">
+            <a class="work-visual" tabindex="-1" aria-hidden="true" href="projects/messymirrorsss/" aria-label="messymirrorsss case study">
               <img src="assets/projects/messymirrorsss.jpg" alt="The messymirrorsss flip-book lookbook cover"
                 width="1600" height="1000" loading="lazy" decoding="async" />
               <span class="badge"><span class="status-dot"></span> Live · my studio</span>
@@ -358,7 +361,7 @@
           </article>
 
           <article class="card work reveal">
-            <a class="work-visual" href="projects/reorbit/" aria-label="ReOrbit case study">
+            <a class="work-visual" tabindex="-1" aria-hidden="true" href="projects/reorbit/" aria-label="ReOrbit case study">
               <img src="assets/ui/reorbit-web-overview.jpg" alt="ReOrbit web app UI screens across three phases"
                 width="1536" height="1024" loading="lazy" decoding="async" />
               <span class="badge"><i class="fa-solid fa-layer-group"></i> 150+ screens</span>
@@ -387,8 +390,8 @@
           </article>
 
           <article class="card work reveal">
-            <a class="work-visual" href="projects/ecoloop/" aria-label="EcoLoop case study">
-              <img src="assets/projects/ecoloop.jpg" alt="EcoLoop app cover" width="1600" height="1000" loading="lazy"
+            <a class="work-visual" tabindex="-1" aria-hidden="true" href="projects/ecoloop/" aria-label="EcoLoop case study">
+              <img src="assets/projects/ecoloop.jpg" alt="EcoLoop app cover" width="1440" height="900" loading="lazy"
                 decoding="async" />
               <span class="badge"><i class="fa-solid fa-mobile-screen"></i> Android app</span>
             </a>
@@ -401,7 +404,7 @@
               <ul class="did">
                 <li>Designed and built the three-screen onboarding flow and artist registration</li>
                 <li>Set up the app theme: colour tokens, text styles and component styling in Flutter</li>
-                <li>Built the artist dashboard UI with sales, orders and engagement at a glance</li>
+                <li>Built the artist dashboard UI with sales, earnings and engagement at a glance</li>
               </ul>
               <div class="tag-row"><span class="tag">Flutter</span><span class="tag">Dart</span><span
                   class="tag">Theming</span><span class="tag">Onboarding UX</span></div>
@@ -416,9 +419,9 @@
           </article>
 
           <article class="card work reveal">
-            <a class="work-visual" href="projects/studenthub/" aria-label="StudentHub case study">
+            <a class="work-visual" tabindex="-1" aria-hidden="true" href="projects/studenthub/" aria-label="StudentHub case study">
               <img src="assets/projects/studenthub.jpg" alt="StudentHub cover with student, teacher and admin roles"
-                width="1600" height="1000" loading="lazy" decoding="async" />
+                width="1440" height="900" loading="lazy" decoding="async" />
               <span class="badge"><span class="status-dot"></span> Live</span>
             </a>
             <div class="work-body">
@@ -467,31 +470,31 @@
           <button class="card board" data-full="assets/ui/reorbit-web-overview.jpg"
             data-title="ReOrbit web app · three phases">
             <img src="assets/ui/reorbit-web-overview.jpg" alt="" loading="lazy" width="1536" height="1024" />
-            <figcaption><strong>Web app · 3 phases</strong><small>Member + ReMaker</small></figcaption>
+            <span class="board-cap"><strong>Web app · 3 phases</strong><small>Member + ReMaker</small></span>
           </button>
           <button class="card board" data-full="assets/ui/reorbit-web-screens.jpg"
             data-title="ReOrbit web app · all screens">
             <img src="assets/ui/reorbit-web-screens.jpg" alt="" loading="lazy" width="1312" height="1199" />
-            <figcaption><strong>Web app · full map</strong><small>70 screens</small></figcaption>
+            <span class="board-cap"><strong>Web app · full map</strong><small>All flows</small></span>
           </button>
           <button class="card board" data-full="assets/ui/reorbit-admin.jpg" data-title="ReOrbit admin dashboard">
             <img src="assets/ui/reorbit-admin.jpg" alt="" loading="lazy" width="1536" height="1024" />
-            <figcaption><strong>Admin dashboard</strong><small>35 screens</small></figcaption>
+            <span class="board-cap"><strong>Admin dashboard</strong><small>32 screens</small></span>
           </button>
           <button class="card board" data-full="assets/ui/app-user-1.jpg"
             data-title="ReOrbit mobile · user flow, phase 1">
             <img src="assets/ui/app-user-1.jpg" alt="" loading="lazy" width="1312" height="1199" />
-            <figcaption><strong>Mobile · user flow I</strong><small>50 screens</small></figcaption>
+            <span class="board-cap"><strong>Mobile · user flow I</strong><small>50 screens</small></span>
           </button>
           <button class="card board" data-full="assets/ui/app-user-2.jpg"
             data-title="ReOrbit mobile · user flow, phase 2">
             <img src="assets/ui/app-user-2.jpg" alt="" loading="lazy" width="1312" height="1199" />
-            <figcaption><strong>Mobile · user flow II</strong><small>34 screens</small></figcaption>
+            <span class="board-cap"><strong>Mobile · user flow II</strong><small>Phase 2</small></span>
           </button>
           <button class="card board" data-full="assets/ui/app-artist.jpg"
             data-title="ReOrbit mobile · ReMaker (artist) app">
             <img src="assets/ui/app-artist.jpg" alt="" loading="lazy" width="1312" height="1199" />
-            <figcaption><strong>Mobile · ReMaker app</strong><small>40 screens</small></figcaption>
+            <span class="board-cap"><strong>Mobile · ReMaker app</strong><small>40 screens</small></span>
           </button>
         </div>
       </div>
@@ -520,7 +523,8 @@
               consistent spacing, a clear hierarchy and small touches that make a product feel finished.
             </p>
             <p class="about-text">
-              I also led a research study on how AI coding assistants affect how students learn to program, which
+              I also led a survey study of 341 students on how AI coding assistant use relates to logical thinking,
+              problem-solving and programming independence, which
               taught me to ask good questions and listen to real users before deciding anything.
             </p>
             <div class="signature">
@@ -533,7 +537,7 @@
             <span class="eyebrow"><i class="fa-solid fa-graduation-cap"></i> Education</span>
             <h3>Bachelor of Computer Applications</h3>
             <p class="sub">LJ University, Ahmedabad</p>
-            <span class="when">2024 — 2027</span>
+            <span class="when">2024–2027</span>
           </div>
 
           <div class="card mini-card studio-card reveal">
@@ -661,8 +665,8 @@
               independence.</p>
             <div class="finding">
               <i class="fa-solid fa-lightbulb"></i>
-              <p><strong>Key finding:</strong> <em>how</em> students question and evaluate AI-generated code matters
-                more for their logical thinking and problem-solving than <em>how often</em> they use AI.</p>
+              <p><strong>Key finding:</strong> <em>how</em> students question and test AI-generated code was more strongly
+                linked to their logical thinking and problem-solving than <em>how often</em> they use AI.</p>
             </div>
             <div class="work-links">
               <a href="AI-Coding-Assistants-Research-Paper.pdf" target="_blank" rel="noopener"
@@ -682,7 +686,7 @@
             </div>
             <div class="r-stat">
               <div class="r-num">r = .54</div>
-              <div class="r-label">Strongest link: AI evaluation and skills</div>
+              <div class="r-label">Strongest link: AI evaluation and logical thinking</div>
             </div>
             <div class="r-stat">
               <div class="r-num">31.8%</div>
@@ -712,7 +716,7 @@
               <div class="info-icon"><i class="fa-regular fa-envelope"></i></div>
               <div class="info-main">
                 <div class="eyebrow">Email</div>
-                <a href="mailto:nivyamaniyar@gmail.com" class="info-value">nivyamaniyar@gmail.com</a>
+                <a href="mailto:nivyamaniyar@gmail.com" class="info-value">nivyamaniyar@<wbr />gmail.com</a>
               </div>
               <button class="icon-btn" id="copyEmail" data-email="nivyamaniyar@gmail.com"
                 aria-label="Copy email address"><i class="fa-regular fa-copy"></i></button>
@@ -735,8 +739,8 @@
                   class="fa-regular fa-envelope"></i></a>
             </div>
 
-            <a href="Resume.pdf" target="_blank" rel="noopener" class="btn btn-primary btn-block"><i
-                class="fa-solid fa-download"></i> Download resume</a>
+            <a href="Resume.pdf" download="Nivya-Maniyar-Resume.pdf" class="btn btn-primary btn-block"><i
+                class="fa-solid fa-download" aria-hidden="true"></i> Download resume</a>
           </div>
 
           <form class="card contact-form reveal" id="contactForm" action="https://formsubmit.co/nivyamaniyar@gmail.com"
@@ -859,7 +863,7 @@
         <button class="icon-btn" id="lbClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
       </div>
     </div>
-    <div class="lb-body"><img id="lbImg" alt="" /></div>
+    <div class="lb-body"><img id="lbImg" src="data:," alt="" /></div>
   </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite">
