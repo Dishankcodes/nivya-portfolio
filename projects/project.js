@@ -18,6 +18,12 @@
     "app-user-1.jpg": [1312, 1199],
     "app-user-2.jpg": [1312, 1199],
     "app-artist.jpg": [1312, 1199],
+    "studenthub-admin-dashboard.jpg": [1440, 900],
+    "studenthub-manage-courses.jpg": [1440, 900],
+    "studenthub-manage-students.jpg": [1440, 900],
+    "studenthub-manage-instructors.jpg": [1440, 900],
+    "studenthub-teacher-profile.jpg": [1440, 900],
+    "studenthub-student-login.jpg": [1440, 900],
   };
   const dims = (src) => {
     const s = SIZES[String(src).split("/").pop()];

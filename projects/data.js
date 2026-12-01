@@ -208,45 +208,74 @@ window.PROJECTS = [
     tagline: "Learning and internships in one place",
     type: "Learning management system",
     year: "2026",
-    role: "Frontend developer",
+    role: "Frontend developer · UI for admin, teacher and student screens",
     team: "Team project with Dishank Prajapati",
-    image: "../../assets/projects/studenthub.jpg",
-    imageAlt: "StudentHub cover showing its student, teacher and admin roles",
+    image: "../../assets/ui/studenthub-admin-dashboard.jpg",
+    imageAlt: "StudentHub admin dashboard with quick actions and eight stat cards",
     summary:
-      "A learning platform in the spirit of Coursera for students, teachers and admins: courses, certificates, internships and chat. I worked on the screens people use every day: profiles, dashboards and management tables.",
-    tools: ["HTML", "CSS", "JavaScript", "Bootstrap", "Thymeleaf"],
+      "A learning platform in the spirit of Coursera for students, teachers and admins: courses, certificates, internships and chat. I worked on the screens people use every day: the admin dashboard, the management tables, profiles and logins.",
+    tools: ["HTML", "CSS", "JavaScript", "Bootstrap 5", "Bootstrap Icons", "Thymeleaf", "Spring Boot"],
     links: [
       { label: "Live website", url: "https://studenthub-springboot-bw15.onrender.com/", icon: "fa-solid fa-arrow-up-right-from-square", primary: true },
       { label: "Source code", url: "https://github.com/Dishankcodes/studenthub-springboot", icon: "fa-brands fa-github" },
     ],
     sections: [
       {
+        title: "The challenge",
+        paragraphs: [
+          "StudentHub serves three very different people. Admins approve teachers, publish courses and run internship hiring. Teachers build courses and read feedback. Students learn, earn certificates and apply for internships. The backend was in place, but the screens grew one page at a time and looked like three separate apps.",
+          "My job was the frontend: make the admin side easy to scan, give the teacher and student screens a clear structure, and make every page feel like the same product.",
+        ],
+      },
+      {
+        title: "In numbers",
+        list: [
+          "13 commits from January to April 2026",
+          "38 Thymeleaf templates designed or reworked, out of about 70 in the app",
+          "Admin, teacher and student panels all touched, plus the shared admin stylesheet",
+        ],
+      },
+      {
         title: "My part",
         groups: [
           {
-            title: "Students",
-            items: ["Student profile page redesign", "Student login page", "Consistent headers across course, learning and internship pages"],
+            title: "Admins",
+            items: [
+              "Dashboard with quick actions and eight live stat cards (students, teachers, courses, internships, enrolments, applications, feedback, revenue)",
+              "Search-and-filter tables to manage courses, students and instructors, with inline status changes",
+              "Admin course view and student profile view",
+              "One shared admin stylesheet so every admin page uses the same sidebar, cards and tables",
+            ],
           },
           {
             title: "Teachers",
-            items: ["Teacher profile page", "Teacher courses page", "Teacher feedback page"],
+            items: ["Teacher profile with photo, contact details and edit actions", "Teacher courses page", "Teacher feedback page"],
           },
           {
-            title: "Admins",
-            items: [
-              "Dynamic admin dashboard",
-              "Tables to manage courses, students and instructors",
-              "Admin course view and student profile view",
-              "One shared admin stylesheet",
-            ],
+            title: "Students",
+            items: ["Student profile with certificates and connections", "Student login page", "Consistent headers across course, learning and internship pages"],
           },
+        ],
+      },
+      {
+        title: "Screens",
+        paragraphs: [
+          "Rendered from the project's own templates and CSS with sample data, since the live demo sleeps when idle. Tap a screen to see it full size.",
+        ],
+        gallery: [
+          { src: "../../assets/ui/studenthub-admin-dashboard.jpg", title: "Admin dashboard", note: "Quick actions + 8 stat cards" },
+          { src: "../../assets/ui/studenthub-manage-courses.jpg", title: "Course management", note: "Status, pricing, modules" },
+          { src: "../../assets/ui/studenthub-manage-students.jpg", title: "Student management", note: "Search + filter table" },
+          { src: "../../assets/ui/studenthub-manage-instructors.jpg", title: "Instructor management", note: "Approve or block teachers" },
+          { src: "../../assets/ui/studenthub-teacher-profile.jpg", title: "Teacher profile", note: "Teacher panel" },
+          { src: "../../assets/ui/studenthub-student-login.jpg", title: "Student login", note: "Student panel" },
         ],
       },
       {
         title: "Design goals",
         list: [
-          "Dashboards that answer “what needs my attention?” at a glance",
-          "Tables that stay readable with many rows: clear headers, status chips and row actions",
+          "Dashboards that answer “what needs my attention?” at a glance: actions first, then counts with a short trend line under each",
+          "Tables that stay readable with many rows: clear headers, status dropdowns and icon-only row actions",
           "The same spacing, buttons and cards for every role, so the platform feels like one product",
         ],
       },
